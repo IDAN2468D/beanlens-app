@@ -33,8 +33,12 @@ export const useScanner = () => {
                 if (result.error) {
                     Alert.alert('שגיאה', result.error);
                 } else {
-                    setScannedCoffee(result);
-                    await addToHistory(result);
+                    const coffeeWithImage = {
+                        ...result,
+                        imageUri: manipulatedImage.uri
+                    };
+                    setScannedCoffee(coffeeWithImage);
+                    await addToHistory(coffeeWithImage);
                     import('../utils/mailer').then(m => m.mailer.sendScanResultEmail());
                     useUserStore.getState().incrementStats();
                     router.push('/result');

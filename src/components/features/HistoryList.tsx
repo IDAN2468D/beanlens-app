@@ -1,5 +1,6 @@
 import React from 'react';
-import { View, Text, FlatList, TouchableOpacity, Image } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
+import { Image } from 'expo-image';
 import { useCoffeeStore } from '../../store/coffeeStore';
 import { Coffee, ChevronRight, History as HistoryIcon, Star, Calendar, Trash2, Globe, Sparkles } from 'lucide-react-native';
 import { useRouter } from 'expo-router';
@@ -82,34 +83,28 @@ export default function HistoryList() {
                                     </TouchableOpacity>
                                 </View>
 
-                                {/* Content (Center) */}
-                                <View className="flex-1 px-4 items-end">
+                                <View className="flex-1 items-end py-1">
                                     <View className="flex-row-reverse justify-between items-center mb-1 w-full">
                                         <Text
                                             style={{ textAlign: 'right', writingDirection: 'rtl' }}
-                                            className="text-white font-black text-lg flex-1"
+                                            className="text-white font-black text-xl flex-1 pr-1"
                                             numberOfLines={1}
                                         >
                                             {item.brand}
                                         </Text>
                                     </View>
 
-                                    <View className="flex-row-reverse items-center mb-3">
-                                        <Text
-                                            style={{ textAlign: 'right', writingDirection: 'rtl' }}
-                                            className="text-stone-500 text-xs font-bold italic"
-                                            numberOfLines={1}
-                                        >
-                                            {item.notes}
-                                        </Text>
+                                    <View className="flex-row-reverse items-center bg-accent/10 px-3 py-1 rounded-full border border-accent/20 mb-3 self-end">
+                                        <Globe size={10} color="#ECB176" />
+                                        <Text className="text-accent text-[10px] font-black mr-1.5">{item.originCountry || 'מקור לא ידוע'}</Text>
                                     </View>
 
-                                    <View className="flex-row-reverse justify-between items-center w-full">
+                                    <View className="flex-row-reverse justify-between items-center w-full mt-auto">
                                         <View className="flex-row-reverse">
                                             {[1, 2, 3, 4, 5].map((star) => (
                                                 <Star
                                                     key={star}
-                                                    size={12}
+                                                    size={14}
                                                     color={star <= (item.rating || 0) ? "#ECB176" : "#262626"}
                                                     fill={star <= (item.rating || 0) ? "#ECB176" : "transparent"}
                                                     className="ml-0.5"
@@ -117,11 +112,11 @@ export default function HistoryList() {
                                             ))}
                                         </View>
 
-                                        <View className="flex-row-reverse items-center bg-white/5 px-3 py-1 rounded-full border border-white/10">
+                                        <View className="flex-row-reverse items-center bg-white/5 px-2 py-1 rounded-lg border border-white/5">
                                             <Calendar size={10} color="#666" />
                                             <Text
                                                 style={{ writingDirection: 'rtl' }}
-                                                className="text-stone-500 font-black text-[9px] mr-1.5 uppercase"
+                                                className="text-stone-500 font-black text-[9px] mr-1 uppercase"
                                             >
                                                 {formatDate(item.timestamp)}
                                             </Text>
@@ -130,8 +125,21 @@ export default function HistoryList() {
                                 </View>
 
                                 {/* Visual Anchor (Right Side) */}
-                                <View className="bg-accent/15 w-16 h-16 rounded-[22px] items-center justify-center border border-accent/20">
-                                    <Coffee size={30} color="#ECB176" strokeWidth={1.5} />
+                                <View className="w-20 h-24 rounded-[28px] overflow-hidden border border-white/10 bg-stone-800 ml-4">
+                                    {item.imageUri ? (
+                                        <Image
+                                            source={{ uri: item.imageUri }}
+                                            className="w-full h-full"
+                                            contentFit="cover"
+                                            transition={300}
+                                        />
+                                    ) : (
+                                        <View className="flex-1 items-center justify-center bg-accent/5">
+                                            <Coffee size={30} color="#ECB176" strokeWidth={1} />
+                                        </View>
+                                    )}
+                                    {/* Overlay gradient for depth */}
+                                    <View className="absolute inset-0 bg-black/10" />
                                 </View>
                             </BlurView>
                         </TouchableOpacity>

@@ -20,6 +20,7 @@ interface CoffeeInfo {
     originCountry?: string;
     rating?: number;
     userNotes?: string;
+    imageUri?: string;
     timestamp: number;
     intensities?: {
         acidity: number;
