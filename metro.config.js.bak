@@ -1,0 +1,6 @@
+import { getDefaultConfig } from "expo/metro-config";
+import { withNativeWind } from "nativewind/metro-config";
+
+const config = getDefaultConfig(import.meta.url.replace("file:///", "").split("/").slice(0, -1).join("/"));
+
+export default withNativeWind(config, { input: "./global.css" });
